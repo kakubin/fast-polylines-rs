@@ -97,6 +97,15 @@ describe FastPolylines do
         expect(described_class.encode(points)).to eq "svzmFdgi_QdA?"
       end
     end
+    context "with points far away from each other" do
+      let(:points) { [[-180.0, -180.0], [180.0, 180.0]] * 100 }
+      it "should encode every point" do
+        [0, 5, 13].each do |precision|
+          polyline = described_class.encode(points, precision)
+          expect(described_class.decode(polyline, precision)).to eq points
+        end
+      end
+    end
     context "with points out of bounds" do
       it "should raise" do
         expect { described_class.encode([[180.1, 0.0]]) }.to raise_error ArgumentError

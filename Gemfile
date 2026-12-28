@@ -2,8 +2,10 @@
 
 source "https://rubygems.org"
 
+gem "rake"
+gem "rake-compiler"
+
 group :memcheck do
-  gem "rake", "~> 12.3"
   gem "ruby_memcheck", "~> 3.0"
 end
 

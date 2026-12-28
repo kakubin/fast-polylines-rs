@@ -7,43 +7,32 @@ Implementation of the [Google polyline algorithm][algorithm].
 
 **BREAKING CHANGES:** The version 2 of FastPolylines includes breaking changes, see [Migrate from V1](#migrate-from-V1)
 
-About **300x faster encoding and decoding** than [Joshua Clayton's gem][polylines].
+Written in Rust, about **230x faster encoding** and **150x faster decoding** than
+[Joshua Clayton's gem][polylines].
 
-`make benchmark` on a MacBook pro 13 - 2,3 GHz Intel Core i5:
+`make benchmark` on an Apple M3, with Ruby 3.4.4:
 
 ```
 ——————————————————————————————— ENCODING ————————————————————————————————
 
-Warming up --------------------------------------
-           Polylines   310.000  i/100ms
-     FastPolylinesV1     2.607k i/100ms
-     FastPolylinesV2    59.833k i/100ms
 Calculating -------------------------------------
-           Polylines      2.957k (± 5.9%) i/s -     14.880k in   5.049867s
-     FastPolylinesV1     25.644k (± 5.8%) i/s -    127.743k in   4.999954s
-     FastPolylinesV2    682.981k (± 7.7%) i/s -      3.410M in   5.025952s
+           Polylines      5.216k (± 2.4%) i/s  (191.73 μs/i) -     26.220k in   5.027291s
+       FastPolylines      1.207M (± 3.2%) i/s  (828.72 ns/i) -      6.129M in   5.079321s
 
 Comparison:
-     FastPolylinesV2:   682980.7 i/s
-     FastPolylinesV1:    25643.7 i/s - 26.63x  slower
-           Polylines:     2957.1 i/s - 230.97x  slower
+       FastPolylines:  1206684.1 i/s
+           Polylines:     5215.5 i/s - 231.36x  slower
 
 
-———————————————————————————————  DECODING ————————————————————————————————
+——————————————————————————————— DECODING ————————————————————————————————
 
-Warming up --------------------------------------
-           Polylines   127.000  i/100ms
-     FastPolylinesV1     1.225k i/100ms
-     FastPolylinesV2    40.667k i/100ms
 Calculating -------------------------------------
-           Polylines      1.289k (± 6.1%) i/s -      6.477k in   5.046552s
-     FastPolylinesV1     15.445k (± 4.4%) i/s -     77.175k in   5.006896s
-     FastPolylinesV2    468.413k (± 7.8%) i/s -      2.359M in   5.068936s
+           Polylines      3.392k (± 2.1%) i/s  (294.85 μs/i) -     17.238k in   5.082572s
+       FastPolylines    506.063k (± 3.3%) i/s    (1.98 μs/i) -      2.544M in   5.027535s
 
 Comparison:
-     FastPolylinesV2:   468412.8 i/s
-     FastPolylinesV1:    15445.4 i/s - 30.33x  slower
-           Polylines:     1288.8 i/s - 363.46x  slower
+       FastPolylines:   506062.7 i/s
+           Polylines:     3391.6 i/s - 149.21x  slower
 ```
 
 ## Install
@@ -55,8 +44,10 @@ gem install fast-polylines
 or in your `Gemfile`:
 
 ```ruby
-gem "fast-polylines", "~> 2.0.0"
+gem "fast-polylines", "~> 3.0"
 ```
+
+Ruby >= 3.2 is required, along with [Rust][rust] >= 1.85 to compile the extension.
 
 ## Usage
 
@@ -135,7 +126,7 @@ git commit "My new feature!"
 There is a `make console` command as well to open a ruby console with the
 current version loaded.
 
-[And here's a good starting point for Ruby C extensions knowledge.][ruby-c]
+[And here's a good starting point for Ruby extensions in Rust.][rb-sys]
 
 ## License
 
@@ -144,4 +135,5 @@ Please see LICENSE
 [algorithm]: https://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html
 [polylines]: https://github.com/joshuaclayton/polylines
 [xkcd]: https://xkcd.com/2170/
-[ruby-c]: https://github.com/ruby/ruby/blob/master/doc/extension.rdoc
+[rust]: https://www.rust-lang.org/tools/install
+[rb-sys]: https://oxidize-rb.github.io/rb-sys/
