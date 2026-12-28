@@ -17,6 +17,7 @@ jobs:
       - run: '[[ "${{ needs.test.result }}" == "success" && "${{ needs.memcheck.result }}" == "success" ]]'
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu, macos, windows]
         ruby: ["3.2", "3.3", "3.4", "4.0", "4.1", head]
@@ -40,5 +41,5 @@ jobs:
           ruby-version: "head"
           bundler-cache: true
       - name: Install dependencies
-        run: sudo apt-get install -yqq valgrind
+        run: sudo apt-get update && sudo apt-get install -yqq valgrind
       - run: make memcheck
