@@ -1,0 +1,15 @@
+[package]
+name = "fast_polylines"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Cyrille Courtière", "Ulysse Buonomo"]
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+magnus = "0.9.5"
+rb-sys = { version = "0.9.130", default-features = false }

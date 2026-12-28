@@ -12,13 +12,18 @@ Gem::Specification.new do |spec|
   spec.homepage    = "https://github.com/klaxit/fast-polylines"
   spec.summary     = "Fast & easy Google polylines"
   spec.license     = "MIT"
-  spec.required_ruby_version = Gem::Requirement.new(">= 2.4.6")
+  spec.required_ruby_version = Gem::Requirement.new(">= 3.2")
 
-  spec.files = Dir["{lib,ext}/**/*.{rb,c}"] + %w(README.md CHANGELOG.md .yardopts)
+  # The workspace Cargo.toml and Cargo.lock are needed to build with locked dependencies.
+  spec.files = Dir["lib/**/*.rb", "ext/*/*.{rb,toml}", "ext/*/src/**/*.rs"] +
+               %w(Cargo.toml Cargo.lock README.md CHANGELOG.md .yardopts)
   spec.extensions = ["ext/fast_polylines/extconf.rb"]
   spec.test_files = Dir["spec/**/*"] + %w(.rspec)
   spec.require_paths = "lib"
 
+  spec.add_dependency("rb_sys", "~> 0.9.130")
+
+  spec.add_development_dependency("benchmark", "~> 0.4")
   spec.add_development_dependency("benchmark-ips", "~> 2.7")
   spec.add_development_dependency("polylines", "~> 0.3")
   spec.add_development_dependency("rspec", "~> 3.5")

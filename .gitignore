@@ -1,8 +1,10 @@
 *.gem
-.clangd
 .rubocop-*
 .ruby-version
 Gemfile.lock
 /.yardoc
 /yardoc
 *.bundle
+
+target/
+tmp/
